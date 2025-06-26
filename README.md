@@ -36,6 +36,20 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
    - il realismo visivo
 4. Viene prodotto un output adatto a scopi editoriali.
 
+
+## 🔐 Variabili d'Ambiente (.env)
+
+Per eseguire correttamente gli script, è necessario configurare le seguenti variabili d'ambiente nel file `.env`:
+
+```env
+AZURE_OPENAI_API_KEY_GPT41=...         # Chiave API per accedere al modello GPT-4.1-mini
+AZURE_OPENAI_API_KEY_DALLE3=...        # Chiave API per accedere a DALL·E 3
+AZURE_OPENAI_API_KEY_GPT_IMAGE1=...    # Chiave API per accedere al modello gpt-image-1
+AZURE_OPENAI_ENDPOINT=...              # Endpoint principale di Azure OpenAI
+AZURE_OPENAI_ENDPOINT_GPT_IMAGE1=...   # Endpoint specifico per gpt-image-1 (West US 3)
+AZURE_OPENAI_ENDPOINT_DALLE3=...       # Endpoint specifico per DALL·E 3 (Australia East)
+```
+
 ## Note tecniche
 
 - Il parametro `temperature` non è disponibile per controllare la creatività del modello.
