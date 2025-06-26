@@ -13,7 +13,7 @@ API_VERSION  = "2025-04-01-preview"
 URL = f"https://mbiv-mbkgzlb5-westus3.cognitiveservices.azure.com/openai/deployments/gpt-image-1/images/edits?api-version=2025-04-01-preview"
 
 # ── Gather up to 16 source images ──────────────────────────────────────────────
-SRC_FOLDER = r"C:/Users/al.belotti/reply/use cases/dress-generation-ferragamo/GPTImageCreation/images/src/test5"
+SRC_FOLDER = r"C:/Users/al.belotti/reply/use cases/dress-generation-ferragamo/GPTImageCreation/images/src/test6"
 VALID_EXT  = {".jpg", ".jpeg", ".png", ".webp"}
 
 img_paths = [
@@ -127,7 +127,7 @@ with ExitStack() as stack:
 # ── Handle response ────────────────────────────────────────────────────────────
 if resp.ok:
     b64 = resp.json()["data"][0]["b64_json"]
-    with open(r"C:/Users/al.belotti/reply/dall-e3/images/src/edited_image5.png", "wb") as out:
+    with open(r"C:/Users/al.belotti/reply/dall-e3/images/src/edited_image6.png", "wb") as out:
         out.write(base64.b64decode(b64))
     print("✅  Image saved to edited_image.png")
 else:

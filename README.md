@@ -1,20 +1,43 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# 🧵 Multimodal Dress Synthesis
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Descrizione del Progetto
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+Questo progetto esplora la **sintesi multimodale di abiti di alta moda** utilizzando modelli generativi di nuova generazione come **GPT-4.1** e **gpt-image-1**, con l'integrazione di **DALL·E 3** per la generazione di immagini editoriali di qualità.  
+L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (oggetti, opere d'arte, paesaggi, texture), traducendo l'estetica e il mood in un nuovo capo Ferragamo-style, elegante e astratto.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Struttura del progetto
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+- `gpt-image1-demo.py`:  
+  Script di esempio che utilizza il modello **gpt-image-1** per generare un'immagine finale partendo da:
+  - una foto modello (`model_picture`)
+  - due immagini di ispirazione (`image1`, `image2`)  
+  Il prompt guida specifica la creazione di un nuovo abito astratto ispirato visivamente, rispettando pose, proporzioni e sfondo originali.
+
+- `gpt-image1-with-gpt4.1demo.py`:  
+  Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a gpt-image-1 o DALL·E 3.  
+  Consente una maggiore astrazione e controllo semantico nella generazione dell’immagine.
+
+## Tecnologie utilizzate
+
+- **GPT-4.1-mini**: per la comprensione e trasformazione testuale multimodale.
+- **gpt-image-1**: modello text-to-image utilizzato per creare immagini editoriali.
+- **DALL·E 3**: (opzionalmente) per alternative generazioni visive.
+
+## Architettura Funzionale
+
+1. L’utente fornisce:
+   - un'immagine originale del modello (foto prodotto Ferragamo)
+   - due immagini d’ispirazione visiva
+2. Il prompt generato include istruzioni astratte per la trasformazione dell’abito.
+3. Il modello genera una nuova immagine mantenendo:
+   - lo sfondo originale
+   - la posa del soggetto
+   - il realismo visivo
+4. Viene prodotto un output adatto a scopi editoriali.
+
+## Note tecniche
+
+- `chat.completion()` non è compatibile con gpt-image-1.
+- Si usa `images.generate()` per generare immagini.
+- Il parametro `temperature` non è disponibile per controllare la creatività del modello.
+- È importante evitare che il colore del vestito sia simile allo sfondo originale, per non perdere definizione.
