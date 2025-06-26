@@ -127,7 +127,7 @@ with ExitStack() as stack:
 # ── Handle response ────────────────────────────────────────────────────────────
 if resp.ok:
     b64 = resp.json()["data"][0]["b64_json"]
-    with open(r"C:/Users/al.belotti/reply/dall-e3/images/src/edited_image6.png", "wb") as out:
+    with open(r"C:/Users/al.belotti/reply/use cases/dress-generation-ferragamo/GPTImageCreation/images/src/edited_image6.png", "wb") as out:
         out.write(base64.b64decode(b64))
     print("✅  Image saved to edited_image.png")
 else:
