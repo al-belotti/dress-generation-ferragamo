@@ -8,10 +8,11 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
 ## Struttura del progetto
 
 - `gpt-image1-demo.py`:  
-  Script di esempio che utilizza il modello **gpt-image-1** per generare un'immagine finale partendo da:
+  Script di esempio che utilizza il modello **gpt-image-1** per modificare un'immagine di input in un'immagine finale partendo da:
   - una foto modello (`model_picture`)
   - due immagini di ispirazione (`image1`, `image2`)  
   Il prompt guida specifica la creazione di un nuovo abito astratto ispirato visivamente, rispettando pose, proporzioni e sfondo originali.
+  Non essendo ancora disponibile l'SDK python attualmente si effettua una chiamata post al servizio di image edit.
 
 - `gpt-image1-with-gpt4.1demo.py`:  
   Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a gpt-image-1 o DALL·E 3.  
@@ -20,15 +21,15 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
 ## Tecnologie utilizzate
 
 - **GPT-4.1-mini**: per la comprensione e trasformazione testuale multimodale.
-- **gpt-image-1**: modello text-to-image utilizzato per creare immagini editoriali.
-- **DALL·E 3**: (opzionalmente) per alternative generazioni visive.
+- **DALL·E 3**: per alternative generazioni visive.
+- **gpt-image-1**: modello multimodale utilizzato per creare immagini editoriali.
 
 ## Architettura Funzionale
 
 1. L’utente fornisce:
    - un'immagine originale del modello (foto prodotto Ferragamo)
    - due immagini d’ispirazione visiva
-2. Il prompt generato include istruzioni astratte per la trasformazione dell’abito.
+2. Il prompt include istruzioni astratte per la trasformazione dell’abito.
 3. Il modello genera una nuova immagine mantenendo:
    - lo sfondo originale
    - la posa del soggetto
@@ -37,7 +38,5 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
 
 ## Note tecniche
 
-- `chat.completion()` non è compatibile con gpt-image-1.
-- Si usa `images.generate()` per generare immagini.
 - Il parametro `temperature` non è disponibile per controllare la creatività del modello.
 - È importante evitare che il colore del vestito sia simile allo sfondo originale, per non perdere definizione.
