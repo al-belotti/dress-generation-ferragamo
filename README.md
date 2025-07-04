@@ -2,8 +2,8 @@
 
 ## Descrizione del Progetto
 
-Questo progetto esplora la **sintesi multimodale di abiti di alta moda** utilizzando modelli generativi di nuova generazione come **GPT-4.1** e **gpt-image-1**, con l'integrazione di **DALL·E 3** per la generazione di immagini editoriali di qualità.  
-L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (oggetti, opere d'arte, paesaggi, texture), traducendo l'estetica e il mood in un nuovo capo Ferragamo-style, elegante e astratto.
+Questo progetto esplora la **sintesi multimodale di abiti di alta moda** comparando un approccio multimodale diretto (tramite l'uso di **gpt-image-1**) con un approccio sequenziale non nativamente multimodale (con **GPT-4.1** per descrivere l'immagine e **DALL·E 3** per generare l'output).
+L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (oggetti, opere d'arte, paesaggi, texture), traducendo l'estetica e il mood in un nuovo capo Ferragamo.
 
 ## Struttura del progetto
 
@@ -15,7 +15,7 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
   Non essendo ancora disponibile l'SDK python attualmente si effettua una chiamata post al servizio di image edit.
 
 - `gpt-image1-with-gpt4.1demo.py`:  
-  Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a gpt-image-1 o DALL·E 3.  
+  Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a DALL·E 3.  
   Consente una maggiore astrazione e controllo semantico nella generazione dell’immagine.
 
 ## Tecnologie utilizzate
@@ -52,5 +52,5 @@ AZURE_OPENAI_ENDPOINT_DALLE3=...       # Endpoint specifico per DALL·E 3 (Austr
 
 ## Note tecniche
 
-- Il parametro `temperature` non è disponibile per controllare la creatività del modello.
+- Il parametro `temperature` non è disponibile per controllare la creatività del modello con gpt-image-1.
 - È importante evitare che il colore del vestito sia simile allo sfondo originale, per non perdere definizione.
