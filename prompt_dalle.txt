@@ -1,0 +1,10 @@
+Based on these inputs
+
+* **model\_picture**: <joined_descriptions1>.
+* **image1**: <joined_descriptions2>.
+* **image2**: <joined_descriptions3>.
+
+Redesign the exact subject found in *model_picture* in a luxury style. Preserve the original **model\_picture** subject's pose, (vertical) orientation and background
+but transform the fabric, cut of the dress to including the aesthetics, 
+patterns, and artistic flair seen in the style following picture **image1** and  **image2** *without including directly these objects*. 
+The result should look like a fashion-forward meshup — elegant, high-end, and editorial and **realistic**.

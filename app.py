@@ -1,0 +1,155 @@
+from utility import analyze_image, analyze_image_gpt41
+import streamlit as st
+import pandas as pd
+from io import BytesIO
+from PIL import Image
+import math
+
+# Configurazioni della pagina
+st.set_page_config(
+    page_title="Ferragamo dress generation",
+    page_icon="🤖",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+# Menù di sinistra
+#sidebar = st.sidebar.caption("Menù")
+
+# Divisione in colonne per mostrare logo e titolo al centro
+col1, col2, col3 = st.columns([1,1,1])
+with col2:
+  st.markdown("<h1 style='text-align: center; color: white;'>Ferragamo dress generation</h1>", unsafe_allow_html=True)
+
+
+image_input_method = 'Upload Image'
+if image_input_method == 'Upload Image':
+  
+  col_uploader, col_table = st.columns([1, 1])
+
+  
+  st.subheader("Model Settings")
+
+  # Create two columns for label and selectbox alignment
+  col1A, col1B, col2 = st.columns([1, 1, 2])
+  with col1A:
+      st.markdown(f"**gpt-image-1**", unsafe_allow_html=True)
+      qualityA = st.selectbox(label="Output Quality", options=["high", "medium", "low"], key="qualityA")
+      sizeA = st.selectbox(label="Output Size", options=["1024x1024", "1024x1536", "1536x1024"], key="sizeA")
+      nA = st.slider("Number Generated Images", min_value=1, max_value=10, value=1, key="nA")
+
+      data_editA = pd.DataFrame({
+          "Setting": ["Output Quality", "Output Size", "Number of Images"],
+          "Value": [qualityA, sizeA, nA]
+      })
+
+      # Display editable table (if you want to allow editing)
+      # data_edit = st.data_editor(settings_df, num_rows="fixed", hide_index=True)
+
+  with col1B:
+      st.markdown(f"**gpt-4.1-mini + Dall-e3**", unsafe_allow_html=True)
+      qualityB = st.selectbox(label="Output Quality", options=["hd", "standard"], key="qualityB")
+      sizeB = st.selectbox(label="Output Size", options=["1024x1024", "1024x1792", "1792x1024"], key="sizeB")
+      #nB = st.slider("Number Generated Images", min_value=1, max_value=10, value=1, key="nB")
+
+      data_editB = pd.DataFrame({
+          "Setting": ["Output Quality", "Output Size"],
+          "Value": [qualityB, sizeB]
+      })
+
+  with col2:
+    uploaded_files = st.file_uploader("Upload one or more files", 
+    type=["png", "jpg", "jpeg"], 
+    accept_multiple_files=True, 
+    key="uploader_key", 
+    help="Upload one or more files to ask for a question",
+    disabled=False, label_visibility="hidden")
+       
+
+
+  if uploaded_files:
+    # Dopo il caricamento dei file verrà mostrata la tabella dove poter editare il campo "high_quality"
+    # campo posto a True/selezionato se si vuole utilizzare la modalità ad alta qualità
+
+
+    # Display the uploaded input images
+    st.subheader("Uploaded Image(s)")
+    col1, col2, col3 = st.columns([1, 1, 1])
+    uploaded_files[0].seek(0)
+    sorted_files = sorted(uploaded_files, key=lambda f: f.name.lower())
+
+    img1 = Image.open(sorted_files[0])
+    img2 = Image.open(sorted_files[1])
+    img3 = Image.open(sorted_files[2])
+    img1_width, img1_height = img1.size
+    img_width = 180
+
+
+    col_spacer, col_container1, col_spacer, col_container2A, col_container2B, col_spacer = st.columns([1,3, 1, 3,2,1])  # adjust proportions as needed
+    st.markdown(
+        """
+        <style>
+        .limited-width {
+            max-width: 50px;  /* limit width */
+            margin: 0 auto;    /* center horizontally */
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with col_spacer:
+        # This is just an empty small column to create spacing
+        pass
+    
+    with col_container1:
+      st.markdown(f"**Input images**", unsafe_allow_html=True)       
+      col1, col2 = st.columns(2)
+      with col1:
+        
+        st.image(img1, width=img_width)
+      with col2:
+        st.image(img2, width=img_width)
+        st.image(img3, width=img_width)
+
+  
+    
+    with col_spacer:
+        # This is just an empty small column to create spacing
+        pass
+  
+
+    with col_container2A:
+      with st.container():
+        st.markdown(f"**Generated image with gpt-image-1**", unsafe_allow_html=True)
+        outputs = analyze_image(uploaded_files, data_editA)
+
+        try:
+            # Dynamically create columns based on number of outputs
+            cols = st.columns(len(outputs))
+            for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
+                with col:
+                    st.image(image_bytes, use_container_width =True)
+        except Exception as e:
+            st.error(f"Error: {outputs}")
+
+    with col_container2B:
+      with st.container():
+        st.markdown(f"**Generated image with gpt-4.1-mini + Dall-e3**", unsafe_allow_html=True)
+        outputs = analyze_image_gpt41(sorted_files, data_editB)
+
+        try:
+            # Dynamically create columns based on number of outputs
+            cols = st.columns(len(outputs))
+            for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
+                with col:
+                    st.image(image_bytes, use_container_width =True)
+        except Exception as e:
+            st.error(f"Error: {outputs}")
+
+
+    with col_spacer:
+        # This is just an empty small column to create spacing
+        pass

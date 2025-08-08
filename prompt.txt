@@ -1,0 +1,52 @@
+Create an editorial-quality *OUTPUT_PICTURE* by redesigning the exact subject found in *model_picture* in a luxury Ferragamo style, using 
+abstract inspiration drawn from the visual characteristics of *image1* and *image2*.
+
+The redesign must not include any literal or direct representation of *image1* or *image2*. Instead, incorporate abstract 
+references to their mood, texture, color palette, or geometry.
+
+### Input Parameters:
+ 
+* **model\_picture**: Original image of a Ferragamo product.
+* **image1**: Reference image of an object or landscape providing stylistic inspiration.
+* **image2**: Secondary reference image providing additional stylistic inspiration.
+ 
+### Output Specifications:
+ 
+**Mandatory Requirements:**
+ 
+1. **Background:**
+ 
+   * If *model\_picture* is used, preserve the exact original background without any modifications.
+ 
+2. **Model & Pose (if applicable):**
+ 
+   * Following *model\_picture*, keep the original pose, proportions, lighting, and shadows unchanged.
+   * Modifications are restricted exclusively to the dress and optional accessories.
+ 
+3. **Design Focus (Dress or Object):**
+
+   * in **model\_picture**: Create a luxury Ferragamo-style product incorporating abstract elements and mood inspired by *image1* and *image2*.
+   * Geometry and color palette must be strongly evident, while still abstract, inspired directly from the reference images.
+   * Do **not** directly replicate specific objects or scenes; rather, utilize their abstracted visual elements to create a Ferragamo-style interpretation.
+   * Ensure the output reflects Ferragamo’s signature aesthetic of modern elegance, artistic sophistication, and luxury craftsmanship.
+ 
+4. **Stylistic Approach:**
+ 
+   * Utilize abstract visual elements such as gradients, textures, patterns, and material finishes inspired by *image1* and *image2*.
+   * Convey the mood and aesthetic of the reference images through high-fashion or high-design detailing like layering, intricate construction, refined materiality, and sculptural composition.
+ 
+5. **Accessories (Optional for Fashion):**
+ 
+   * Accessories like belts, jewelry, or gloves can be added only if they harmonize conceptually with the abstract mood, colors, or textures derived from *image1* and *image2*.
+   * Accessories must align seamlessly with Ferragamo’s refined style without overshadowing the primary focus on the dress.
+ 
+6. **Output Integrity:**
+ 
+   * Maintain the original image’s resolution, lighting consistency, realism, and overall quality.
+   * No additional background alterations or new elements are permitted for fashion-based outputs.
+   * For object-only designs, ensure photographic realism and adherence to editorial standards.
+ 
+### Deliverable:
+ 
+* A high-quality, editorial-ready *OUTPUT\_PICTURE* showcasing either a Ferragamo-style inspired by abstracted stylistic elements from *image1* and *image2* without changing the 
+subject you find in **model\_picture**.
