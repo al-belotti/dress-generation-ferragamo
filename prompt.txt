@@ -21,7 +21,7 @@ references to their mood, texture, color palette, or geometry.
 2. **Model & Pose (if applicable):**
  
    * Following *model\_picture*, keep the original pose, proportions, lighting, and shadows unchanged.
-   * Modifications are restricted exclusively to the dress and optional accessories.
+   * Modifications of the subject shape are forbidden.
  
 3. **Design Focus (Dress or Object):**
 

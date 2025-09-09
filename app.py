@@ -49,7 +49,7 @@ if image_input_method == 'Upload Image':
       st.markdown(f"**gpt-4.1-mini + Dall-e3**", unsafe_allow_html=True)
       qualityB = st.selectbox(label="Output Quality", options=["hd", "standard"], key="qualityB")
       sizeB = st.selectbox(label="Output Size", options=["1024x1024", "1024x1792", "1792x1024"], key="sizeB")
-      #nB = st.slider("Number Generated Images", min_value=1, max_value=10, value=1, key="nB")
+      # nB = st.slider("Number Generated Images", min_value=1, max_value=10, value=1, key="nB")
 
       data_editB = pd.DataFrame({
           "Setting": ["Output Quality", "Output Size"],
@@ -125,7 +125,7 @@ if image_input_method == 'Upload Image':
       with st.container():
         st.markdown(f"**Generated image with gpt-image-1**", unsafe_allow_html=True)
         outputs = analyze_image(uploaded_files, data_editA)
-
+        # outputs = []
         try:
             # Dynamically create columns based on number of outputs
             cols = st.columns(len(outputs))

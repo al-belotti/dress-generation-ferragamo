@@ -12,8 +12,8 @@ API_KEY      = os.environ["AZURE_OPENAI_API_KEY_GPT_IMAGE1"]
 ENDPOINT     = os.environ["AZURE_OPENAI_ENDPOINT_GPT_IMAGE1"]          # e.g. https://<resource>.openai.azure.com
 DEPLOYMENT   = "gpt-image-1"                                           # your deployment name
 API_VERSION  = "2025-04-01-preview"
-
 URL = f"https://mbiv-mbkgzlb5-westus3.cognitiveservices.azure.com/openai/deployments/gpt-image-1/images/edits?api-version=2025-04-01-preview"
+
 
 
 # Funzione per decodificare l'immagine
@@ -27,7 +27,8 @@ def completion_params(message, image_list, df):
     params = {}
 
     # ── Build multipart‑form request & send ────────────────────────────────────────
-    params['headers'] = {"api-key": API_KEY}                 # <‑‑ correct auth header for Azure
+    params['headers'] = {
+        "api-key": API_KEY}                 # <‑‑ correct auth header for Azure
 
     with ExitStack() as stack:
 
@@ -54,7 +55,7 @@ def completion_params(message, image_list, df):
             "n": int(df.loc[2, "Value"]),  # cambiare con n != 1 run
             "quality": df.loc[0, "Value"]
         }
-
+        
         return params
 
 # Funzione per impacchettare la domanda (dato un dataframe di url) da inviare alla completion, effettuare la chiamata e restituire il messaggio di risposta
@@ -70,6 +71,7 @@ def analyze_image(uploaded_files, df):
     params = completion_params(prompt, uploaded_files, df)
 
     resp = requests.post(URL, headers=params['headers'], files=params['files'], data=params['data'])
+
 
     if resp.ok:
         b64_list = [item["b64_json"] for item in resp.json()["data"]]
@@ -87,14 +89,9 @@ def analyze_image_gpt41(uploaded_files, df):
         prompt = file.read()
 
     client_gpt = AzureOpenAI(
-        api_version="2025-01-01-preview",  
+        api_version="2024-12-01-preview",  
         api_key=os.environ["AZURE_OPENAI_API_KEY_GPT41"],  
         azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
-    )
-    client_dalle = AzureOpenAI(
-        api_version="2024-02-01",  
-        api_key=os.environ["AZURE_OPENAI_API_KEY_DALLE3"],  
-        azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT_DALLE3']
     )
 
     images_desc = []
@@ -131,16 +128,26 @@ def analyze_image_gpt41(uploaded_files, df):
     prompt=prompt.replace("<joined_descriptions3>", descriptions[2])
 
 
-    # Construct the prompt with the joined descriptions inserted at the right place
-    result = client_dalle.images.generate(
-        model="dall-e-3", # the name of your DALL-E 3 deployment
-        prompt=prompt,
-        n=1,
-        quality=df.loc[0, "Value"],
-        size=str(df.loc[1, "Value"])
-    )
+ 
+    
+    endpoint = os.environ['AZURE_OPENAI_ENDPOINT_DALLE3']
+    api_key = os.environ["AZURE_OPENAI_API_KEY_DALLE3"]
+        
+    headers = {
+        "Content-Type": "application/json",
+        "api-key": api_key
+    }
 
-    json_response = json.loads(result.model_dump_json())
+    payload = {
+        "prompt": prompt,
+        "size": str(df.loc[1, "Value"]),
+        "quality": df.loc[0, "Value"],
+        "n": 1
+    }
+
+    response = requests.post(endpoint, headers=headers, json=payload)
+    json_response = response.json()
+    # json_response = json.loads(result.model_dump_json())
 
     if "data" in json_response:
         try:
