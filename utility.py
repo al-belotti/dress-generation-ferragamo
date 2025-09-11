@@ -59,12 +59,15 @@ def completion_params(message, image_list, df):
         return params
 
 # Funzione per impacchettare la domanda (dato un dataframe di url) da inviare alla completion, effettuare la chiamata e restituire il messaggio di risposta
-def analyze_image(uploaded_files, df):
+def analyze_image(uploaded_files, df,  user_input):
 
-    # load the prompt
-    file_path = "./prompt.txt"
-    with open(file_path, "r", encoding="utf-8") as file:
-        prompt = file.read()
+    if user_input is not None:
+        prompt =  user_input
+    else:
+        # load the prompt
+        file_path = "./prompt.txt"
+        with open(file_path, "r", encoding="utf-8") as file:
+            prompt = file.read()
 
     #quality = "high" if df.iloc[i]["high_quality"] else "low"
 
@@ -81,12 +84,16 @@ def analyze_image(uploaded_files, df):
         return resp.text
     
 
-def analyze_image_gpt41(uploaded_files, df):
+def analyze_image_gpt41(uploaded_files, df, user_input):
 
-    # load the prompt
-    file_path = "./prompt_dalle.txt"
-    with open(file_path, "r", encoding="utf-8") as file:
-        prompt = file.read()
+    if user_input is not None:
+        prompt =  user_input
+
+    else:
+        # load the prompt
+        file_path = "./prompt_dalle.txt"
+        with open(file_path, "r", encoding="utf-8") as file:
+            prompt = file.read()
 
     client_gpt = AzureOpenAI(
         api_version="2024-12-01-preview",  
