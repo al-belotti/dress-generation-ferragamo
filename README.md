@@ -7,15 +7,15 @@ L'obiettivo è creare immagini di abiti ispirati ad altri elementi visivi (ogget
 
 ## Struttura del progetto
 
-- `gpt-image1-demo.py`:  
+- `End-to-End Multimodal Approach`:  
   Script di esempio che utilizza il modello **gpt-image-1** per modificare un'immagine di input in un'immagine finale partendo da:
   - una foto modello (`model_picture`)
   - due immagini di ispirazione (`image1`, `image2`)  
   Il prompt guida specifica la creazione di un nuovo abito astratto ispirato visivamente, rispettando pose, proporzioni e sfondo originali.
   Non essendo ancora disponibile l'SDK python attualmente si effettua una chiamata post al servizio di image edit.
 
-- `gpt-image1-with-gpt4.1demo.py`:  
-  Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a DALL·E 3.  
+- `Hybrid Approach`:  
+  Estende il flusso multimodale includendo **GPT-4.1-mini** per interpretare e riformulare la richiesta in un prompt raffinato da fornire a **DALL·E 3**.  
   Consente una maggiore astrazione e controllo semantico nella generazione dell’immagine.
 
 ## Tecnologie utilizzate
@@ -52,5 +52,6 @@ AZURE_OPENAI_ENDPOINT_DALLE3=...       # Endpoint specifico per DALL·E 3 (Austr
 
 ## Note tecniche
 
-- Il parametro `temperature` non è disponibile per controllare la creatività del modello con gpt-image-1.
+- Il parametro `temperature` non è disponibile per controllare la creatività del modello con 
+- Per gpt-image-1 e DALL-E 3 è solo disponibile REST API per interrogare rispettivamente il metodo edit e image generation 
 - È importante evitare che il colore del vestito sia simile allo sfondo originale, per non perdere definizione.
