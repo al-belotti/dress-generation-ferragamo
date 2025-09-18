@@ -72,6 +72,9 @@ if image_input_method == 'Upload Image':
     else:
       user_input = None
   
+    if user_input:  # only updates when user presses Enter
+      st.session_state.user_input = user_input
+
        
   st.subheader("Prompt Analysis")
 
@@ -108,14 +111,12 @@ if image_input_method == 'Upload Image':
     )
 
 
-  col_spacer, col_container1, col_spacer, col_container2A, col_container2B, col_spacer = st.columns([1,3, 1, 3,2,1])  # adjust proportions as needed
+  col_spacer, col_container1, col_spacer, col_container2A, col_container2B = st.columns([1,3, 1, 3,3])  # adjust proportions as needed
   if uploaded_files:
     # Dopo il caricamento dei file verrà mostrata la tabella dove poter editare il campo "high_quality"
     # campo posto a True/selezionato se si vuole utilizzare la modalità ad alta qualità
 
 
-    # Display the uploaded input images
-    st.subheader("Uploaded Image(s)")
     col1, col2, col3 = st.columns([1, 1, 1])
     uploaded_files[0].seek(0)
     sorted_files = sorted(uploaded_files, key=lambda f: f.name.lower())
@@ -161,36 +162,69 @@ if image_input_method == 'Upload Image':
         # This is just an empty small column to create spacing
         pass
   
-    with col_container2A: 
-      if st.button("Generate image with GPT-image-1"):
-        with st.container():
-          st.markdown(f"**Generated image with gpt-image-1**", unsafe_allow_html=True)
+    # with col_container2A: 
+    #   if st.button("Generate image with GPT-image-1"):
+    #     with st.container():
+    #       st.markdown(f"**Generated image with gpt-image-1**", unsafe_allow_html=True)
 
-          outputs = analyze_image(uploaded_files, data_editA, user_input)
-          # outputs = []
-          try:
-              # Dynamically create columns based on number of outputs
-              cols = st.columns(len(outputs))
-              for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
-                  with col:
-                      st.image(image_bytes, use_container_width =True)
-          except Exception as e:
-              st.error(f"Error: {outputs}")
+    #       outputs = analyze_image(uploaded_files, data_editA, user_input)
+    #       # outputs = []
+    #       try:
+    #           # Dynamically create columns based on number of outputs
+    #           cols = st.columns(len(outputs))
+    #           for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
+    #               with col:
+    #                   st.image(image_bytes, use_container_width =True)
+    #       except Exception as e:
+    #           st.error(f"Error: {outputs}")
 
-    with col_container2B:
-      if st.button("Generate image with DALL-E 3"):
-        with st.container():
-          st.markdown(f"**Generated image with gpt-4.1-mini + Dall-e3**", unsafe_allow_html=True)
-          outputs = analyze_image_gpt41(sorted_files, data_editB,  user_input)
+    # with col_container2B:
+    #   if st.button("Generate image with DALL-E 3"):
+    #     with st.container():
+    #       st.markdown(f"**Generated image with gpt-4.1-mini + Dall-e3**", unsafe_allow_html=True)
+    #       outputs = analyze_image_gpt41(sorted_files, data_editB,  user_input)
 
-          try:
-              # Dynamically create columns based on number of outputs
-              cols = st.columns(len(outputs))
-              for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
-                  with col:
-                      st.image(image_bytes, use_container_width =True)
-          except Exception as e:
-              st.error(f"Error: {outputs}")
+    #       try:
+    #           # Dynamically create columns based on number of outputs
+    #           cols = st.columns(len(outputs))
+    #           for i, (col, image_bytes) in enumerate(zip(cols, outputs)):
+    #               with col:
+    #                   st.image(image_bytes, use_container_width =True)
+    #       except Exception as e:
+    #           st.error(f"Error: {outputs}")
+
+  import streamlit as st
+
+# --- Initialize state ---
+if "outputs_gpt" not in st.session_state:
+    st.session_state["outputs_gpt"] = []
+if "outputs_dalle" not in st.session_state:
+    st.session_state["outputs_dalle"] = []
+
+col1, col2 = st.columns(2)
+
+# --- GPT-image-1 button + results ---
+with col_container2A:
+    if st.button("Generate image with GPT-image-1"):
+        outputs = analyze_image(uploaded_files, data_editA, st.session_state.user_input)
+        st.session_state["outputs_gpt"] = outputs
+
+    if st.session_state["outputs_gpt"]:
+        st.markdown("**Generated image with gpt-image-1**")
+        for img in st.session_state["outputs_gpt"]:
+            st.image(img, use_container_width=True)
+
+# --- DALL·E button + results ---
+with col_container2B:
+    if st.button("Generate image with DALL·E 3"):
+        outputs = analyze_image_gpt41(sorted_files, data_editB, st.session_state.user_input)
+        st.session_state["outputs_dalle"] = outputs
+
+    if st.session_state["outputs_dalle"]:
+        st.markdown("**Generated image with DALL·E 3**")
+        for img in st.session_state["outputs_dalle"]:
+            st.image(img, use_container_width=True)
+
 
 
     with col_spacer:

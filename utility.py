@@ -62,6 +62,7 @@ def completion_params(message, image_list, df):
 def analyze_image(uploaded_files, df,  user_input):
 
     if user_input is not None:
+        print(type(user_input))
         prompt =  user_input
     else:
         # load the prompt
