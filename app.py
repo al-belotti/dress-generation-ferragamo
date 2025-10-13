@@ -67,13 +67,21 @@ if image_input_method == 'Upload Image':
     help="Upload one or more files to ask for a question",
     disabled=False, label_visibility="hidden")
 
-    if st.toggle("Input a custom prompt", key="prompt"):
-      user_input = st.chat_input("Type your message here...")
-    else:
-      user_input = None
-  
-    if user_input:  # only updates when user presses Enter
-      st.session_state.user_input = user_input
+    # use_custom_prompt = st.toggle("Input a custom prompt", key="prompt")
+    # user_input = st.chat_input("Type your message here...")
+
+    # if use_custom_prompt and user_input:
+       
+    #   st.write(f"👉 Hai scritto: {user_input}")
+
+    # if st.toggle("Input a custom prompt", key="prompt"):
+    #   user_input = st.chat_input("Type your message here...")
+    # else:
+    #   user_input = None
+
+    
+    user_input = None
+    st.session_state.user_input = user_input
 
        
   st.subheader("Prompt Analysis")
@@ -205,7 +213,7 @@ col1, col2 = st.columns(2)
 
 # --- GPT-image-1 button + results ---
 with col_container2A:
-    if st.button("Generate image with GPT-image-1"):
+    if st.button("Generate image with GPT-image-1") and st.image is not None:
         outputs = analyze_image(uploaded_files, data_editA, st.session_state.user_input)
         st.session_state["outputs_gpt"] = outputs
 

@@ -131,6 +131,7 @@ def analyze_image_gpt41(uploaded_files, df, user_input):
             print(f"Errore con il file {p.name}: {e}")
 
     descriptions = [f"{img}: {desc}" for img, desc in images_desc]
+    print(descriptions)
     prompt=prompt.replace("<joined_descriptions1>", descriptions[0])
     prompt=prompt.replace("<joined_descriptions2>", descriptions[1])
     prompt=prompt.replace("<joined_descriptions3>", descriptions[2])
