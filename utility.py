@@ -9,11 +9,9 @@ load_dotenv(override=True)
 
 # ── Azure config ────────────────────────────────────────────────────────────────
 API_KEY      = os.environ["AZURE_OPENAI_API_KEY_GPT_IMAGE1"]
-ENDPOINT     = os.environ["AZURE_OPENAI_ENDPOINT_GPT_IMAGE1"]          # e.g. https://<resource>.openai.azure.com
+URL     = os.environ["AZURE_OPENAI_ENDPOINT_GPT_IMAGE1"]          # e.g. https://<resource>.openai.azure.com
 DEPLOYMENT   = "gpt-image-1"                                           # your deployment name
-API_VERSION  = "2025-04-01-preview"
-URL = f"https://mbiv-mbkgzlb5-westus3.cognitiveservices.azure.com/openai/deployments/gpt-image-1/images/edits?api-version=2025-04-01-preview"
-
+API_VERSION  = os.environ["AZURE_OPENAI_API_VERSION_GPT_IMAGE1"] 
 
 
 # Funzione per decodificare l'immagine
